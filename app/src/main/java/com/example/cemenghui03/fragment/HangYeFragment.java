@@ -134,22 +134,21 @@ public class HangYeFragment extends Fragment {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String input=s.toString();
-                item4List.clear();
                 List<Item4> reitem4List;
                 try {
-                    if (input=="") {
+                    if (input.isEmpty()) {
                         reitem4List = mySqlHelper.selectAllData();
                     } else {
                         reitem4List = mySqlHelper.selectByKey(input);
-                        Log.d("output",""+item4List.size());
-                    }
-                    for(Item4 item4:reitem4List){
-                        item4List.add(item4);
+                        Log.d("output",""+reitem4List.size());
                     }
                 } catch (Exception e) {
-                    Log.e("TAG", "执行数据库查询/刷新适配器失败", e);
-                    // 打印异常，就能发现问题
+                    Log.e("HangYeFragment", "执行数据库查询失败", e);
+                    Toast.makeText(getContext(), "加载动态失败，请稍后重试", Toast.LENGTH_SHORT).show();
+                    return;
                 }
+                item4List.clear();
+                item4List.addAll(reitem4List);
                 myDongTaiAdapter.freshUI();
 
             }
