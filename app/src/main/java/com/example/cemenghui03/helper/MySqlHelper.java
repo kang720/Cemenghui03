@@ -50,28 +50,18 @@ public class MySqlHelper extends SQLiteOpenHelper {
 
     public List<Item4> selectAllData() {
         SQLiteDatabase db = getWritableDatabase();
-        List<Item4> item4List=new ArrayList<>();
         Cursor cursor = db.query(TABLE_NAME_ITEM4, null, null, null, null, null, null);
-        if (cursor != null) {
-            while (cursor.moveToNext()) {
-                String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
-                String introduction = cursor.getString(cursor.getColumnIndexOrThrow("introduction"));
-                String content = cursor.getString(cursor.getColumnIndexOrThrow("content"));
-                String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
-                Integer img = cursor.getInt(cursor.getColumnIndexOrThrow("img"));
-
-                Item4 item4=new Item4(img,name,introduction,content,date);
-                item4List.add(item4);
-
-            }
-        }
-        return item4List;
+        return cursorToItem4List(cursor);
     }
 
     public List<Item4> selectByKey(String input) {
         SQLiteDatabase db = getWritableDatabase();
-        List<Item4> item4List=new ArrayList<>();
         Cursor cursor = db.query(TABLE_NAME_ITEM4, null, "name like ?", new String[]{"%" + input + "%"}, null, null, null);
+        return cursorToItem4List(cursor);
+    }
+
+    private List<Item4> cursorToItem4List(Cursor cursor) {
+        List<Item4> item4List = new ArrayList<>();
         if (cursor != null) {
             while (cursor.moveToNext()) {
                 String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
@@ -80,9 +70,8 @@ public class MySqlHelper extends SQLiteOpenHelper {
                 String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
                 Integer img = cursor.getInt(cursor.getColumnIndexOrThrow("img"));
 
-                Item4 item4=new Item4(img,name,introduction,content,date);
+                Item4 item4 = new Item4(img, name, introduction, content, date);
                 item4List.add(item4);
-
             }
         }
         return item4List;
